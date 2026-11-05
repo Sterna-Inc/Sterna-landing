@@ -262,7 +262,27 @@
       background: rgba(232, 227, 216, 0.18);
       color: var(--fg);
     }
+
+    /* Osmium sentence: same voice as the subhead, a wider measure for one longer line. */
+    .about {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      line-height: 1.5;
+      color: var(--fg-mid);
+      max-width: 44ch;
+      opacity: 0;
+      animation: rise 1.4s var(--ease) 1.05s forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -277,6 +297,7 @@
       <div class="claim">
         <p class="thesis">Enterprise intelligence compounds when learning is governed.</p>
         <p class="subhead">Infrastructure for how organizations learn.</p>
+        <p class="about">Sterna makes Osmium, a business workspace that uses AI to help users find, summarize, and work with information from uploaded files and authorized connected services.</p>
       </div>
 
       <p class="provenance">
@@ -288,6 +309,18 @@
 
   <footer class="page-footer">
     <span>MMXXVI</span>
+  </footer>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav aria-label="Legal">
+        <ul>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <small>© 2026 Sterna, Inc.</small>
+    </div>
   </footer>
 </body>
 </html>
