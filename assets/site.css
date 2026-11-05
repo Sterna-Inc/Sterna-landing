@@ -33,10 +33,12 @@
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .legal-page *,.legal-page *::before,.legal-page *::after{box-sizing:border-box}
 
-/* Header: no Sterna vector wordmark exists in the brand system yet (captain-held task), so the
-   home link is plain navigation text; the wordmark is never set in type. */
-.legal-header{max-width:calc(34em + 48px);margin:0 auto;padding:24px 24px 0}
-.legal-header a{font-size:16px}
+/* Header: the Sterna wordmark, white colorway for dark backgrounds, used as supplied
+   (assets/sterna-wordmark-white.svg, byte-identical to Sterna/Marketing/Logos/SVG/sterna-wordmark-white.svg).
+   Clear space: no rule is defined yet, so at least the wordmark's height (24px) is kept clear on every side. */
+.legal-header{max-width:calc(34em + 48px);margin:0 auto;padding:0;font-size:17px}
+.legal-header .wordmark-link{display:inline-block;padding:24px;line-height:0}
+.legal-header .wordmark{display:block;height:24px;width:auto}
 
 /* Reading column: body 17px (DESIGN.md body 14-17px, reading context), line-height 1.7, measure ~34em, measured at about 70 characters per line. */
 .legal{max-width:calc(34em + 48px);margin:0 auto;padding:48px 24px 64px;font-size:17px;line-height:1.7}
@@ -63,7 +65,9 @@
 
 @media (max-width:480px){
   .legal{padding:32px 16px 48px;font-size:16px}
-  .legal-header{padding:16px 16px 0}
+  .legal-header .wordmark-link{padding:20px}
+  .legal-header{font-size:16px}
+  .legal-header .wordmark{height:20px}
   .legal h1{font-size:26px}
   .legal h2{font-size:20px;margin-top:40px}
 }
